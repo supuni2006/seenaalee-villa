@@ -1,0 +1,145 @@
+/* ============================================================
+   SeeNaaLee Villa - Global styles & design tokens
+   ------------------------------------------------------------
+   All site colours live here as CSS variables (HSL values).
+   Change a value here and it updates across the whole website.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ---- Brand palette -------------------------------------
+       ink       #181F0F  darkest green (nav bar, footer)
+       olive     #303725  dark bands
+       moss      #768357  buttons & links
+       sage      #CAD5B7  soft light green
+       cream     #F0EDE8  page background
+       beige     #E8E0D3  alternate band background
+       --------------------------------------------------------- */
+    --ink: 86 35% 9%;
+    --olive: 83 20% 18%;
+    --olive-soft: 92 20% 17%;
+    --moss: 78 20% 43%;
+    --moss-light: 78 20% 52%;
+    --sage: 82 26% 78%;
+    --cream: 38 21% 93%;
+    --beige: 37 31% 87%;
+
+    /* ---- Semantic tokens used by the UI components ---------- */
+    --background: 38 21% 93%;
+    --foreground: 86 30% 12%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 86 30% 12%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 86 30% 12%;
+
+    --primary: 78 20% 43%;
+    --primary-foreground: 38 25% 96%;
+
+    --secondary: 37 31% 87%;
+    --secondary-foreground: 83 20% 18%;
+
+    --muted: 37 20% 90%;
+    --muted-foreground: 80 8% 36%;
+
+    --accent: 82 26% 78%;
+    --accent-foreground: 86 35% 12%;
+
+    --destructive: 6 55% 42%;
+    --destructive-foreground: 38 25% 96%;
+
+    --border: 37 18% 83%;
+    --input: 37 18% 83%;
+    --ring: 78 20% 43%;
+
+    /* Small radius keeps the calm, architectural feel */
+    --radius: 0.25rem;
+
+    --shadow-soft: 0 2px 14px hsl(86 35% 9% / 0.07);
+    --shadow-lift: 0 14px 40px hsl(86 35% 9% / 0.14);
+
+    --sidebar-background: 38 21% 93%;
+    --sidebar-foreground: 86 30% 12%;
+    --sidebar-primary: 78 20% 43%;
+    --sidebar-primary-foreground: 38 25% 96%;
+    --sidebar-accent: 37 31% 87%;
+    --sidebar-accent-foreground: 83 20% 18%;
+    --sidebar-border: 37 18% 83%;
+    --sidebar-ring: 78 20% 43%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Clear keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid hsl(var(--moss));
+    outline-offset: 3px;
+  }
+
+  /* Respect people who prefer less motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* One shared container so every section lines up */
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  /* Hero fills exactly what is left of the screen under the 68px header.
+     svh = the smallest viewport height, so mobile browsers do not jump
+     when their address bar hides. The vh line is the fallback for
+     older browsers. Keep 68px in sync with h-[68px] in Header.tsx. */
+  .hero-fit {
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+  }
+
+  /* Thin rule used under section titles */
+  .rule {
+    @apply block h-px w-16 bg-moss/50;
+  }
+}
+
+@layer utilities {
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-lift { box-shadow: var(--shadow-lift); }
+
+  /* Keeps paragraphs at a comfortable reading width */
+  .measure { max-width: 62ch; }
+}
