@@ -22,7 +22,7 @@ const HomeHero = () => (
         </h1>
 
         <p className="measure mt-7 text-[15px] leading-relaxed text-cream/80">
-          {site.name} is a family-run guest villa in Anuradhapura. Six simple rooms,
+          {site.name} is a family-run guest villa in Anuradhapura. Nine simple rooms,
           paddy fields on the doorstep, and the ancient city a short tuk-tuk ride away.
         </p>
 
