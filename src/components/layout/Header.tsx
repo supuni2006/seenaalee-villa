@@ -4,6 +4,33 @@ import { Menu, X, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
 import { navLinks, site } from "@/data/site";
 
+/* ------------------------------------------------------------------
+   Styles for the navigation links.
+   `isActive` is given to us by NavLink — it is true when the link
+   points at the page you are currently on.
+   ------------------------------------------------------------------ */
+
+// Desktop: a small sage underline slides in under the current page.
+const desktopLink = (isActive: boolean) =>
+  [
+    "relative py-2 text-sm transition-colors",
+    // the underline itself (an ::after bar under the text)
+    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px]",
+    "after:origin-left after:rounded-full after:transition-transform after:duration-300",
+    isActive
+      ? "font-semibold text-sage after:scale-x-100 after:bg-sage"
+      : "text-cream/80 hover:text-sage after:scale-x-0 after:bg-sage hover:after:scale-x-100",
+  ].join(" ");
+
+// Mobile: a sage bar down the left edge instead of an underline.
+const mobileLink = (isActive: boolean) =>
+  [
+    "border-b border-cream/10 py-3.5 text-sm transition-colors",
+    isActive
+      ? "border-l-2 border-l-sage pl-3 font-semibold text-sage"
+      : "pl-0 text-cream/80 hover:text-sage",
+  ].join(" ");
+
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -25,11 +52,7 @@ const Header = () => {
               key={link.to}
               to={link.to}
               end={link.to === "/"}
-              className={({ isActive }) =>
-                `text-sm transition-colors hover:text-sage ${
-                  isActive ? "text-sage" : "text-cream/80"
-                }`
-              }
+              className={({ isActive }) => desktopLink(isActive)}
             >
               {link.label}
             </NavLink>
@@ -75,11 +98,7 @@ const Header = () => {
                 key={link.to}
                 to={link.to}
                 end={link.to === "/"}
-                className={({ isActive }) =>
-                  `border-b border-cream/10 py-3.5 text-sm ${
-                    isActive ? "text-sage" : "text-cream/80"
-                  }`
-                }
+                className={({ isActive }) => mobileLink(isActive)}
               >
                 {link.label}
               </NavLink>
