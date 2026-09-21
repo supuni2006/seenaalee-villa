@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { images, site } from "@/data/site";
+import { images } from "@/data/site";
 
 const HomeHero = () => (
   <section className="relative isolate">
@@ -8,6 +8,7 @@ const HomeHero = () => (
       alt="SeeNaaLee Villa seen from the front garden"
       className="absolute inset-0 -z-10 h-full w-full object-cover"
     />
+
     {/* Darker on the left so the headline stays readable */}
     <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/25" />
 
@@ -22,8 +23,11 @@ const HomeHero = () => (
         </h1>
 
         <p className="measure mt-7 text-[15px] leading-relaxed text-cream/80">
-          {site.name} is a family-run guest villa in Anuradhapura. Nine simple rooms,
-          paddy fields on the doorstep, and the ancient city a short tuk-tuk ride away.
+          SeeNaaLee Villa is a welcoming guest villa in Anuradhapura, offering
+          nine comfortable rooms in a peaceful setting surrounded by paddy
+          fields. Conveniently located just a short tuk-tuk ride from the
+          ancient city, it provides a relaxing base for exploring Anuradhapura's
+          historic landmarks and cultural heritage.
         </p>
 
         <div className="mt-9 flex flex-wrap gap-3">
@@ -33,6 +37,7 @@ const HomeHero = () => (
           >
             See our rooms
           </Link>
+
           <Link
             to="/contact"
             className="rounded-sm border border-cream/50 px-7 py-3.5 text-sm text-cream transition-colors hover:bg-cream hover:text-olive"
